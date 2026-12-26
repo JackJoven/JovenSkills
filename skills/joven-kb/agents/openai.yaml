@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 观点口播稿"
+  short_description: "把灵感或长文写成能直接开机录的口播稿，也支持口播审读与实录对照"
+  default_prompt: "Use $joven-kb to turn this idea or article into a recording-ready Chinese oral video script."

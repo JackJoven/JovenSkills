@@ -1,0 +1,36 @@
+Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+https://creativecommons.org/licenses/by-nc/4.0/
+
+You are free to:
+- Share — copy and redistribute the material in any medium or format
+- Adapt — remix, transform, and build upon the material
+
+Under the following terms:
+- Attribution — You must give appropriate credit, provide a link to the license,
+  and indicate if changes were made.
+- NonCommercial — You may not use the material for commercial purposes.
+
+No additional restrictions — You may not apply legal terms or technological
+measures that legally restrict others from doing anything the license permits.
+
+---
+
+Project & Redesign:
+Copyright (c) 2026 JackJoven (https://github.com/JackJoven/JovenSkills)
+Changes made: Consolidated, filtered strictly for self-media & video creation,
+re-architected into a 6-stage unified creator pipeline (`joven` & `joven-*`),
+merged `grok-live-search` into `joven-trend`, redesigned `joven-benchmark` and
+`joven-metrics` for self-media/video creators, fixed bundled font paths, and
+added backward-compatible configuration loaders.
+
+Upstream Attribution:
+Adapted from rayskills (https://github.com/imraywang/rayskills) and
+ray-skills (https://github.com/imraywang/ray-skills), Copyright (c) 2026 imraywang
+(https://x.com/wangray), licensed under CC BY-NC 4.0.
+
+Third-Party Components (not relicensed by this file):
+- `skills/joven-cover/assets/punk/`: Punk Skill MIT edition, retains MIT license;
+  see `skills/joven-cover/assets/punk/LICENSE` and `NOTICE.md`.
+- `skills/joven-broll/scripts/`: Adapted from `gbro-collage-broll` (MIT, © 2026 狗哥笔记).
+- `skills/joven-explainer/assets/fonts/`: Font licenses retained in `LICENSES.md`.

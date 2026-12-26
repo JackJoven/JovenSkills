@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 公众号排版与草稿"
+  short_description: "手机端高质感公众号富文本排版预览，获授权后更新微信草稿箱并 UTF-8 回读核验"
+  default_prompt: "Use $joven-wechat to format this approved article for WeChat preview and draft sync. Never publish."

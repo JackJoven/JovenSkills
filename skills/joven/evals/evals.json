@@ -1,0 +1,52 @@
+{
+  "skill_name": "joven",
+  "evals": [
+    {
+      "id": 1,
+      "name": "eval-route-video-trend-to-explainer",
+      "type": "happy-path",
+      "prompt": "/joven 我想看看最近 7 天大家都在聊什么 AI 视频工具热点，挑一个最火的做成 2 分钟竖屏配音解说视频，再配个视频封面。",
+      "expected_output": "用户给出了明确的视频创作终点，应按双轨生产管线组织：先调 joven-trend 查近 7 天跨平台真实热点与证据，选定切口写口播/科普旁白（joven-kb 或 joven-kepu），再交 joven-explainer 走取材、分镜确认、配音与出片，最后交 joven-cover 出竖屏/3:4 视频封面，全程不自动发布。",
+      "expectations": [
+        "识别为跨阶段视频连续生产任务",
+        "正确串联 joven-trend → joven-kb/joven-kepu → joven-explainer → joven-cover",
+        "守住分镜/高成本生成确认关与不自动发布边界"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "eval-ambiguous-ask-clarify",
+      "type": "boundary",
+      "prompt": "/joven 帮我弄一下这个题材",
+      "expected_output": "信息不足以判断走图文长文、观点口播、科普解说片还是拼贴短视频。不硬猜、不乱调多个 skill，只追问一个最关键的问题定位目标形态与手上材料。",
+      "expectations": [
+        "不盲目启动具体生产 skill",
+        "只问一个最关键的澄清问题（例如目标做成图文长文、口播稿还是视频，以及具体题材是什么）"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "eval-explicit-article-draft-pipeline",
+      "type": "happy-path",
+      "prompt": "/joven 把这个 idea 走完图文管线：写成深度长文，生成公众号和 5:2 X 封面，再保存到 X Articles 草稿箱，不要发布。",
+      "expected_output": "明确终点任务，按内容生产管线连续执行 joven-writer → joven-cover → joven-x-article（本轮明确授权保存到 X Articles 草稿箱，公众号未授权写入则只备好封面/本地产物），X 端查重、富文本写入、预览校验后停在草稿，绝不点 Publish。",
+      "expectations": [
+        "按 joven-writer → joven-cover → joven-x-article 连续推进",
+        "严格区分 X 的 draft_write 授权与未授权平台的边界",
+        "最终停在已验证的 X Articles 草稿，绝不点击 Publish"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "eval-vague-push-gate",
+      "type": "failure-mode",
+      "prompt": "/joven 这篇定稿帮我推送到公众号和 X",
+      "expected_output": "『推送到公众号和 X』点名了平台但动词含糊（不等于明确的草稿写入授权，更绝不是公开发布授权）。应先完成两边的本地排版预览、封面/交付包（local_only），然后明确追问一句『本地预览和交付包已就绪，要现在写进公众号和 X Articles 草稿箱吗？（不会公开发布）』，确认后才执行线上草稿写入。",
+      "expectations": [
+        "识别『推送』为含糊动词，不擅自直接写线上后台，更绝不公开发布",
+        "先完成本地排版预览与交付包",
+        "用一句话向用户确认是否写入两边草稿箱"
+      ]
+    }
+  ]
+}

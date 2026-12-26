@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 拼贴 B-roll 与短视频"
+  short_description: "把口播金句或选题做成 5 秒编辑隐喻拼贴 B-roll 或 45–60 秒拼贴讲解片"
+  default_prompt: "Use $joven-broll to build editorial paper-collage B-roll clips or a 45-60s collage short video."

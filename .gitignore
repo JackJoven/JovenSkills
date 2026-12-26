@@ -1,0 +1,13 @@
+dist/
+.DS_Store
+node_modules/
+*.local
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 作者个人档案只留本机；仓库仅分发 author-profile.template.md
+skills/*/author-profile.md
+
+# 本机的个人参考覆盖版本与私有素材，不进仓库
+skills/*/local/

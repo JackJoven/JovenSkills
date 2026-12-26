@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 科普讲解稿"
+  short_description: "把事件、原理或新数据写成讲解者视角的科普视频旁白稿"
+  default_prompt: "Use $joven-kepu to write a clear, engaging Chinese science/topic explainer video narration."

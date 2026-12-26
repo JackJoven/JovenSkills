@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 账号数据周报与复盘"
+  short_description: "自媒体与视频账号周报复盘：真源指标环比、五维爆款归因与下周增/停/测行动"
+  default_prompt: "Use $joven-metrics to analyze creator account metrics, attribute top/bottom content patterns, and plan next week's actions."

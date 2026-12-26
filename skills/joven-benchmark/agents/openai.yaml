@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 对标账号与爆款拆解"
+  short_description: "逆向拆解对标自媒体账号与爆款视频，区分可抄机制与不可抄禀赋，收敛今天能拍的3件事"
+  default_prompt: "Use $joven-benchmark to deconstruct a benchmark creator account or viral video into transferable content mechanics."

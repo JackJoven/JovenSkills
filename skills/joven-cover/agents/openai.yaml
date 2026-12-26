@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 图文与视频封面"
+  short_description: "给定稿长文出公众号/X多尺寸封面，或给视频出真人+大标题高点击率封面"
+  default_prompt: "Use $joven-cover to design and generate Chinese article covers or video covers."

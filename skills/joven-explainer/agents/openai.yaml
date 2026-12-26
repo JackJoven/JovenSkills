@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 配音解说视频"
+  short_description: "真实画面优先、复刻音色配音、逐字卡点与 HyperFrames 动态合成的知识解说片"
+  default_prompt: "Use $joven-explainer to turn this article or script into a voiced explainer video."

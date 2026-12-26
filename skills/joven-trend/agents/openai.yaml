@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 跨平台热点与视频选题"
+  short_description: "跨抖音、视频号、B站、小红书、YouTube、X、Reddit 查近期热点与爆款视频选题"
+  default_prompt: "Use $joven-trend to research recent cross-platform trends, hot videos, and evidence-backed creator topic ideas."

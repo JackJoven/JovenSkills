@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven Obsidian 知识库"
+  short_description: "新建、检查或增量适配自媒体与视频创作的本地 Obsidian 知识库"
+  default_prompt: "Use $joven-obsidian to create, check, or safely adapt a local Obsidian knowledge base for self-media and video creation."

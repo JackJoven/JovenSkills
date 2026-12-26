@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 长文与译介"
+  short_description: "把素材写成有作者态度的自媒体深度长文，或做双门禁译介稿"
+  default_prompt: "Use $joven-writer to turn this source into a Chinese long-form article in the author's own voice."

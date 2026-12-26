@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven 自媒体总控"
+  short_description: "自媒体与视频创作总入口：选题、拆对标、写长文口播、做解说/拼贴视频、出封面与存草稿"
+  default_prompt: "Use $joven to diagnose the current creator task and route or run the end-to-end self-media and video production pipeline."

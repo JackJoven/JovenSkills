@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joven X Articles 草稿"
+  short_description: "将长文与 5:2 封面写入 X Articles 草稿箱，恢复原生表格与富文本并校验预览"
+  default_prompt: "Use $joven-x-article to prepare and verify this X Articles draft. Never click Publish."
