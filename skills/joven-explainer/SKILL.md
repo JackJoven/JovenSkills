@@ -14,6 +14,7 @@ description: 把文章、观点或口播/科普母稿做成 1.5–3 分钟配音
 | 手上是什么 | 走哪条线 |
 |---|---|
 | 文章、观点或口播/科普稿，要做成 1.5–3 分钟配音知识解说视频（真实画面+数据/代码动态图解） | **这里（主力视频管线）** |
+| **开源仓库 / AI 工具 / App 15–25 秒炫技发布短片**（直读项目代码与真实 UI 流程） | **这里（快节奏模式，见 [repo-brag-launch.md](references/repo-brag-launch.md)）** |
 | 单句 5 秒视觉隐喻纸片拼贴 B-roll 插片，或 45–60 秒纯编辑拼贴短视频 | `joven-broll`（也可给本片某句抽象台词产出 5s B-roll 素材嵌进来） |
 | 作者已录好的真人口播原片，只需加字幕或图卡 | `embedded-captions` / `talking-head-recut`（带签名层，见 [recorded-footage.md](references/recorded-footage.md)） |
 | 只要口播逐字稿 / 科普旁白稿 | 观点口播 `joven-kb`，科普讲解 `joven-kepu` |
@@ -88,14 +89,14 @@ python3 $SK/scripts/check_numbers.py <project>   # 含年份、型号、编号�
 
 ### 5. HyperFrames 画面合成与配乐混音
 
-严格按 [hyperframes.md](references/hyperframes.md) 执行：搭 `hf/` 骨架，直接从 `$SK/assets/fonts/NotoSansSC-{500,700,900}.woff` 拷贝内置思源黑体到 `hf/assets/fonts/`，每期独立编写 `style.css`；超过 6 幕时按 2–3 幕一组并行派子代理编写场景（所有动画与 `<video data-start>` 一律绑定 `window.BEATS` 语义锚点，不写死秒数）；生成或混入配乐包络（`gen_bgm.py` / `mix_bgm.py`）。
+严格按 [hyperframes.md](references/hyperframes.md) 执行：搭 `hf/` 骨架，直接从 `$SK/assets/fonts/NotoSansSC-{500,700,900}.woff` 拷贝内置思源黑体到 `hf/assets/fonts/`，每期独立编写 `style.css`（需要纯代码抽象机制画面时参考 [code-film-styles.md](references/code-film-styles.md) 的确定性工程规范与 12 类视觉风格原型，单期锁 1 主 1 辅）；超过 6 幕时按 2–3 幕一组并行派子代理编写场景（所有动画与 `<video data-start>` 一律绑定 `window.BEATS` 语义锚点，不写死秒数）；生成或混入配乐包络（`gen_bgm.py` / `mix_bgm.py`）。
 
 ### 6. 逐字幕抽帧与成片音画硬检
 
 ```bash
 cd <project>/hf && npx hyperframes check                  # 必须 0 错误
 python3 $SK/scripts/check_clip_slots.py <project>/hf/index.html
-python3 $SK/scripts/cap_sheet.py <project>                # 每条字幕 75% 落定处抽帧拼表，逐张 Read 目检
+python3 $SK/scripts/cap_sheet.py <project>                # 每条字幕 75% 落定处抽帧拼表，逐张 Read 目检（重要转场加抽中点帧查叠字碰撞）
 cd <project>/hf && npx hyperframes render -o ../out.mp4 --quality delivery
 python3 $SK/scripts/fit_loudness.py <project>/out.mp4     # 校准至 -21 LUFS
 python3 $SK/scripts/qa_video.py <project>/out.mp4         # 视频硬指标检查，必须全过
@@ -103,6 +104,8 @@ python3 $SK/scripts/audio_check.py <project>              # 人声/配乐信噪�
 python3 $SK/scripts/phone_export.py <project>             # >30MB 时压制手机预览版
 python3 $SK/scripts/review.py <project>/out.mp4 --tailnet # 可选：拉起时间轴批注审片页
 ```
+
+发布短片/信息流视频建议额外选出最稳的一帧导出海报并原地烘焙进第 0 帧（防平台列表黑屏缩略图，详见 [repo-brag-launch.md](references/repo-brag-launch.md)）。
 
 ### 7. 交付与 8. 发布包回流
 

@@ -21,14 +21,21 @@ flowchart LR
     OBS --> KB["joven-kb\n观点口播稿"]
     OBS --> KEPU["joven-kepu\n科普讲解稿"]
 
-    %% 图文轨
-    WRITER --> COVER_ART["joven-cover\n文章多尺寸封面"]
+    WRITER --> HUMANIZE["joven-humanize\n去 AI 味 · 七轮转化精修"]
+    KB --> HUMANIZE
+    KEPU --> HUMANIZE
+
+    %% 图文与图卡轨
+    HUMANIZE --> COVER_ART["joven-cover\n文章多尺寸封面"]
     COVER_ART --> WECHAT["joven-wechat\n公众号预览与草稿"]
     COVER_ART --> XART["joven-x-article\nX Articles 草稿"]
+    WRITER --> VISUAL["joven-visual\n小红书套卡 · 痛点漫 · 信息图 · SVG"]
+    VISUAL -.->|图文配图与二次分发| WECHAT
 
     %% 视频轨（一鱼多吃）
     WRITER -->|重选单一判断| KB
-    KB --> EXPLAINER["joven-explainer\n配音知识解说片"]
+    VISUAL -.->|开场15s痛点漫/SVG元素| EXPLAINER
+    KB --> EXPLAINER["joven-explainer\n配音解说片 / 仓库发布短片"]
     KEPU --> EXPLAINER
     KB --> BROLL["joven-broll\n拼贴短视频 / 5s B-roll"]
     KEPU --> BROLL
@@ -54,7 +61,8 @@ flowchart LR
 ### 1. `joven-writer`：从素材到可浏览深度长文
 - 读 `author-profile.md` 与真实样本，先锁定目标读者、读完收获与**一句话核心判断**。
 - 一人从头写到尾，不拼盘、正文不留自保话；使用具体二级标题做手机阅读锚点，关键判断整句加粗，段落间无多余空行。
-- 跑 `article_check.py` 通过格式校验。
+- **质量与去 AI 精修**：过 `article_check.py` 与 `joven-humanize`（31 条中文去 AI 味检查；商单/推广稿加跑三问闸门与七轮扫读）。
+- **多形态图卡延伸**：如需同步分发小红书或补技术原理图，直接将定稿交 `joven-visual` 产出 1–10 张套卡（AI 插画链或瑞士网格零错字卡）、高密度信息大图或双主题离线 SVG 架构图。
 - 若为他人文章译介（`kind: translation` / `repost`），先过授权与署名两道门：`source_permission` 未达 `granted` 或 `open-license` 时，整条管线在本地产物处停下，不进任何线上后台。
 
 ### 2. `joven-cover`（文章封面模式）：从核心判断到多平台直出封面

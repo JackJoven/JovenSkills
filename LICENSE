@@ -34,3 +34,17 @@ Third-Party Components (not relicensed by this file):
   see `skills/joven-cover/assets/punk/LICENSE` and `NOTICE.md`.
 - `skills/joven-broll/scripts/`: Adapted from `gbro-collage-broll` (MIT, © 2026 狗哥笔记).
 - `skills/joven-explainer/assets/fonts/`: Font licenses retained in `LICENSES.md`.
+- `skills/joven-humanize/`: Adapted from `op7418/Humanizer-zh` (MIT, © 2026 歸藏),
+  `blader/humanizer` (MIT, © 2025 Siqi Chen), and `coreyhaines31/marketingskills`
+  (MIT, © 2025 Corey Haines); see `skills/joven-humanize/NOTICE.md`.
+- `skills/joven-visual/`: Adapted from `JimLiu/baoyu-skills` (`baoyu-xhs-images`,
+  `baoyu-comic`, `baoyu-infographic`, `baoyu-diagram`; MIT, © 2026 Jim Liu);
+  see `skills/joven-visual/NOTICE.md`. Swiss International Grid HTML→PNG rules are
+  clean-room authored with no AGPL-licensed code.
+- `skills/joven-kb/references/psychology-hooks-and-magnets.md`: Adapted from
+  `coreyhaines31/marketingskills` (MIT, © 2025 Corey Haines).
+- `skills/joven-explainer/references/repo-brag-launch.md`: Adapted from
+  `latent-spaces/brag` (MIT, © 2026 Shunit Haviv Hakimi).
+- `skills/joven-explainer/references/code-film-styles.md`: Engineering principles
+  and style taxonomy distilled from `lemomo-ai/lemo-opuscar` (© 2026 Lemomo /
+  LemoLab; Code: MIT, Documentation: CC BY-NC 4.0).

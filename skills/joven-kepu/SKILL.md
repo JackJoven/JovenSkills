@@ -51,10 +51,11 @@ description: 把一件事、一个原理或一份新数据写成科普讲解视�
 python3 $SK/../joven-kb/scripts/oral_script_check.py <母稿.md>
 ```
 
-通过结构校验后通篇默念核对语流，并过一遍 [style.md](references/style.md) 末尾自查清单；数字读法与断句提前对齐 [joven-explainer 解说稿规则](../joven-explainer/references/script-rules.md)。
+通过结构校验后通篇默念核对语流，并过一遍 [style.md](references/style.md) 末尾自查清单与 `../joven-humanize/references/chinese-ai-patterns.md`（清掉“不是X而是Y”假对比、“随着……的发展”空背景与 AI 高频空词）；前 3 秒钩子、中段悬念接力与峰终收尾可参考 `../joven-kb/references/psychology-hooks-and-magnets.md`。数字读法与断句提前对齐 [joven-explainer 解说稿规则](../joven-explainer/references/script-rules.md)。
 
 ## 下游交接与交付
 
 - **做真实素材 + 复刻音色知识解说视频**：将母稿路径交给 `joven-explainer`（`script.json` 通过 `"draft"` 直接绑定母稿）。
 - **做编辑拼贴风科普短视频**：将母稿交给 `joven-broll` 拆解 beat map。
+- **配知识条漫、15 秒痛点开场漫、信息大图或双主题 SVG 原理图**：将母稿交给 `joven-visual`。
 - 交付回复简洁说明：母稿路径、观众带走的核心机制、估算时长。

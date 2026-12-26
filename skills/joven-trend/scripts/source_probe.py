@@ -116,8 +116,15 @@ def build_report(run_diagnose: bool = True) -> dict[str, Any]:
             "video_accounts": {"status": "browser_required", "route": "public_platform_search"},
             "xiaohongshu": {"status": "browser_required", "route": "public_platform_search"},
             "hackernews": {
-                "status": "ready" if last30 and last30_ready("hackernews") is not False else "fallback_public_web",
-                "route": "last30days_strict_filter" if last30 else "public_web_search",
+                "status": "ready",
+                "route": "last30days_strict_filter"
+                if last30 and last30_ready("hackernews") is not False
+                else "builtin_algolia_strict_window",
+            },
+            "github": {
+                "status": "ready",
+                "route": "builtin_github_public_api",
+                "note": "Keyless official GitHub REST search filtered by pushed date.",
             },
             "public_web": {"status": "agent_tool_required", "route": "public_web_search"},
         },

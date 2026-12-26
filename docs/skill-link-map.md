@@ -15,15 +15,17 @@ flowchart TD
         OBSIDIAN["/joven-obsidian\n自媒体知识库骨架"]
     end
 
-    subgraph SCRIPT["✍️ 阶段三：文案与视频脚本"]
+    subgraph SCRIPT["✍️ 阶段三：文案、脚本与去 AI 精修"]
         WRITER["/joven-writer\n深度长文 · 授权译介"]
-        KB["/joven-kb\n观点口播 · 长文改口播 · 审读"]
+        KB["/joven-kb\n观点口播 · 心理钩子 · 审读"]
         KEPU["/joven-kepu\n科普讲解视频旁白"]
+        HUMANIZE["/joven-humanize\n31条去AI味 · 七轮转化精修"]
     end
 
-    subgraph VIDEO_VISUAL["🎬 阶段四：视频制片与封面视觉"]
-        EXPLAINER["/joven-explainer\n1.5-3min 配音知识解说片"]
+    subgraph VIDEO_VISUAL["🎬 阶段四：视频制片、封面与图卡"]
+        EXPLAINER["/joven-explainer\n解说片 · 仓库发布短片"]
         BROLL["/joven-broll\n5s 隐喻 B-roll · 45-60s 拼贴短片"]
+        VISUAL["/joven-visual\n小红书套卡 · 痛点漫 · 信息图 · SVG"]
         COVER["/joven-cover\n多平台文章封面 · 真人视频封面"]
     end
 
@@ -55,12 +57,17 @@ flowchart TD
 
     WRITER -->|定稿正文与核心冲突句| COVER
     WRITER -->|唯一母稿真源重选单判断| KB
+    WRITER -.->|去AI味/商单精修| HUMANIZE
+    WRITER -.->|小红书套卡/信息图/SVG| VISUAL
+    KB -.->|去AI味/商单精修| HUMANIZE
+    KEPU -.->|去AI味检查| HUMANIZE
 
     KB -->|口播母稿与中心判断| EXPLAINER
     KEPU -->|科普母稿与中心机制| EXPLAINER
     KB -->|口播金句或选题| BROLL
     KEPU -->|科普选题拆 8-10 beat| BROLL
     BROLL -.->|5s 无声隐喻插片嵌入| EXPLAINER
+    VISUAL -.->|15s 痛点四格漫 / SVG 图解| EXPLAINER
 
     EXPLAINER -->|成片与封面文案切口| COVER
     BROLL -->|短片成片| COVER
